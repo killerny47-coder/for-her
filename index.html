@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #f5a5bd;
+  --dark-pink: #dc7197;
+  --light: #fff5f8;
+  --text: #77475a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.script {
+  font-family: 'Dancing Script', cursive;
+}
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  opacity: 0.65;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* OPENING SCREEN */
+
+#intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe0eb, transparent 40%),
+    radial-gradient(circle at 80% 80%, #f9d2e0, transparent 40%),
+    linear-gradient(135deg, #fff5f8, #ffe5ee);
+}
+
+.intro-heart {
+  font-size: 75px;
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+#intro h1 {
+  font-size: clamp(45px, 9vw, 75px);
+  color: #d76f96;
+  margin-bottom: 15px;
+}
+
+#intro p {
+  font-size: 16px;
+  color: #986a7c;
+  margin-bottom: 30px;
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #f3a0ba, #dc7197);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 8px 25px #dc71974d;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 30px #dc719766;
+}
+
+/* MAIN CONTENT */
+
+#main {
+  display: none;
+}
+
+.hero {
+  min-height: 90vh;
+  background: linear-gradient(160deg, #fff5f8, #ffdfeb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  color: #d76f96;
+  font-size: clamp(55px, 11vw, 95px);
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 550px;
+  line-height: 1.9;
+  padding: 0 15px;
+  font-size: 17px;
+}
+
+.hero .small-heart {
+  font-size: 65px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 25px;
+  font-size: 13px;
+  color: #b77c91;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(8px); }
+}
+
+/* LETTER */
+
+.letter-section {
+  background: #fffafa;
+}
+
+.section-title {
+  font-size: clamp(40px, 7vw, 58px);
+  color: #d76f96;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #a57b8b;
+  margin-bottom: 35px;
+}
+
+.letter {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 12px 45px #d77b9917;
+  border: 1px solid #ffe0e9;
+  line-height: 2;
+  text-align: left;
+  font-size: 16px;
+}
+
+.letter h2 {
+  font-size: 36px;
+  color: #d76f96;
+  margin-bottom: 20px;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
+  color: #d76f96;
+  text-align: right;
+  margin-top: 25px;
+}
+
+/* REASONS */
+
+.reasons {
+  background: linear-gradient(180deg, #fff0f5, #fff8fa);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #d77b9915;
+  transition: 0.3s;
+  border: 1px solid #ffe4ec;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card .emoji {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #d76f96;
+  margin-bottom: 10px;
+}
+
+.card p {
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* HUG SECTION */
+
+.hug-section {
+  background: linear-gradient(135deg, #ffe5ee, #fff3f7);
+}
+
+.hug {
+  font-size: 100px;
+  display: inline-block;
+  margin: 25px;
+  transition: 0.4s;
+}
+
+.hug.animate {
+  animation: hugAnimation 0.7s ease;
+}
+
+@keyframes hugAnimation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5) rotate(-10deg); }
+  100% { transform: scale(1); }
+}
+
+#hugMessage {
+  margin-top: 25px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 35px;
+  color: #d76f96;
+  min-height: 45px;
+}
+
+/* FINAL */
+
+.final-section {
+  background: #fffafa;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.final-section h1 {
+  font-size: clamp(50px, 10vw, 85px);
+  color: #d76f96;
+  margin: 20px;
+}
+
+.final-section p {
+  max-width: 500px;
+  line-height: 1.9;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #ffe5ee;
+  font-size: 13px;
+  color: #a16e82;
+}
+
+/* SURPRISE */
+
+#surprise {
+  display: none;
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px #d77b9920;
+  line-height: 1.8;
+  animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+  section { padding: 70px 18px; }
+  .letter { padding: 25px; }
+  .hero { min-height: 85vh; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+
+<div id="intro">
+  <div class="intro-heart">💗</div>
+
+  <h1>Hey, Pretty Girl!</h1>
+
+  <p>
+    I have a tiny little surprise for you...
+    <br>Made with lots and lots of love.
+  </p>
+
+  <button class="main-btn" onclick="openWebsite()">
+    Open your surprise ♡
+  </button>
+
+  <p style="margin-top:25px;font-size:13px;">
+    P.S. You're not allowed to skip the smiles :)
+  </p>
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <div class="small-heart">💕</div>
+
+    <h1>For My Favorite Girl</h1>
+
+    <p>
+      Hey you! Yes, YOU.
+      I know today might not be the best day,
+      but I just wanted to remind you that
+      someone thinks you're pretty amazing.
+    </p>
+
+    <div style="margin-top:30px;">
+      <button class="main-btn"
+        onclick="document.getElementById('letter').scrollIntoView()">
+        A little message for you 💌
+      </button>
+    </div>
+
+    <div class="scroll">↓ Scroll down, cutie ↓</div>
+
+  </div>
+
+
+  <!-- LOVE LETTER -->
+
+  <section class="letter-section" id="letter">
+
+    <h2 class="section-title">A Little Love Letter</h2>
+
+    <p class="subtitle">Some things I want you to know...</p>
+
+    <div class="letter">
+
+      <h2>My Dearest Girl,</h2>
+
+      I don't know exactly how your day has been,
+      but I wish I could make everything a little
+      easier for you right now.
+
+      <br><br>
+
+      I just want you to remember that you don't
+      have to be happy all the time. You don't
+      have to pretend that everything is okay.
+
+      <br><br>
+
+      You're allowed to have bad days, you're
+      allowed to feel upset, and you're allowed
+      to take your time.
+
+      <br><br>
+
+      But please never forget how special you are.
+      Your smile, your little habits, your laugh,
+      and all those tiny things that make you YOU.
+
+      <br><br>
+
+      If I could, I'd be right there giving you
+      the biggest hug, making you laugh over
+      the silliest things, and reminding you
+      that everything doesn't have to be perfect.
+
+      <br><br>
+
+      Until then, here's a little piece of my
+      heart on your screen.
+
+      <div class="signature">
+        Lots of love, Always yours ❤️
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- REASONS -->
+
+  <section class="reasons">
+
+    <h2 class="section-title">Things I Adore About You</h2>
+
+    <p class="subtitle">
+      And trust me, I could make a list of a thousand more.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="emoji">🥹</div>
+        <h3>Your Smile</h3>
+        <p>Because somehow, it makes even an ordinary day feel special.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🦋</div>
+        <h3>Your Little Ways</h3>
+        <p>All those tiny things you do without even realizing how adorable they are.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🌷</div>
+        <h3>Your Heart</h3>
+        <p>There's something so beautiful about the person you are.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">✨</div>
+        <h3>Your Existence</h3>
+        <p>Simply being you is already something worth celebrating.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🤭</div>
+        <h3>Your Cuteness</h3>
+        <p>Honestly, sometimes I just look at you and think HOW ARE YOU REAL?</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💗</div>
+        <h3>Just YOU</h3>
+        <p>No explanation needed. You're my favorite person.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- VIRTUAL HUG -->
+
+  <section class="hug-section">
+
+    <h2 class="section-title">Come Here, You!</h2>
+
+    <p class="subtitle">
+      I know it's not the same as a real hug...
+      but I hope this makes you smile.
+    </p>
+
+    <div class="hug" id="hug">🧸</div>
+
+    <br>
+
+    <button class="main-btn" onclick="giveHug()">
+      Tap for a BIG HUG 🤗
+    </button>
+
+    <div id="hugMessage"></div>
+
+  </section>
+
+
+  <!-- FINAL SURPRISE -->
+
+  <section class="final-section">
+
+    <div style="font-size:55px;">💐</div>
+
+    <h1>One Last Thing...</h1>
+
+    <p>
+      No matter how today went,
+      I hope tomorrow brings you a little
+      more happiness, a little more peace,
+      and a whole lot of reasons to smile.
+    </p>
+
+    <br>
+
+    <button class="main-btn" onclick="showSurprise()">
+      One last surprise? 💝
+    </button>
+
+    <div id="surprise">
+      <div style="font-size:45px;">💗🥹💗</div>
+
+      <h2 class="script" style="font-size:35px;color:#d76f96;">
+        You're loved. So, so much.
+      </h2>
+
+      <p>
+        And if you ever forget that,
+        come back to this little corner
+        of the internet.
+        <br><br>
+        Sending you a million kisses
+        and the tightest hug ever! 😚
+      </p>
+
+      <div style="font-size:30px;margin-top:15px;">
+        💕 🌷 🧸 💕
+      </div>
+    </div>
+
+  </section>
+
+
+  <footer>
+    Made with endless love, just for you. ❤️
+    <br>
+    <span class="script" style="font-size:22px;">
+      You're my favorite notification.
+    </span>
+  </footer>
+
+</div>
+
+
+<script>
+
+// OPEN WEBSITE
+
+function openWebsite() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+
+  window.scrollTo(0, 0);
+
+  createHearts();
+}
+
+
+// FLOATING HEARTS
+
+function createHearts() {
+  const hearts = ['💗', '💕', '💖', '💘', '❤️', '🌸'];
+
+  setInterval(() => {
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+  }, 650);
+}
+
+
+// VIRTUAL HUG
+
+function giveHug() {
+
+  const hug = document.getElementById('hug');
+  const message = document.getElementById('hugMessage');
+
+  hug.classList.remove('animate');
+
+  void hug.offsetWidth;
+
+  hug.classList.add('animate');
+
+  message.innerText = 'A BIG, TIGHT, NEVER-ENDING HUG FOR YOU! 🥹❤️';
+
+  setTimeout(() => {
+    hug.classList.remove('animate');
+  }, 800);
+}
+
+
+// FINAL SURPRISE
+
+function showSurprise() {
+
+  const surprise = document.getElementById('surprise');
+
+  surprise.style.display = 'block';
+
+  for(let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+
+      heart.className = 'heart';
+      heart.innerText = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = '25px';
+      heart.style.animationDuration = '5s';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+
+    }, i * 100);
+  }
+
+}
+
+</script>
+
+</body>
+</html>
